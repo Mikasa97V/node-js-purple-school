@@ -1,32 +1,27 @@
-const fUserArg = process.argv[2]
-const sUserArg = process.argv[3]
-const tUserArg = process.argv[4]
+const userTime = process.argv.slice(2)
+const reg = /^(\d+)([hms])$/ // регулятное выражение чтобы получить последний символ - h, m, s
+let timerId = null;
 
 function timer() {
-    let hours = 0
-    let minutes = 0
-    let seconds = 0
+    let timeResult = 0
 
-    if (fUserArg?.includes('h')) {
-        const number = fUserArg?.split('h')
-        hours = Number(number[0]) * 60 * 60 * 1000
-    }
+    userTime.forEach(element => {
+        const match = element.match(reg)
+        const [, num, unit] = match;
 
-    if (sUserArg?.includes('m')) {
-        const number = sUserArg?.split('m')
-        minutes = Number(number[0]) * 60 * 1000
-    }
+        if (unit === 'h' && Number(num)) {
+            timeResult = timeResult + Number(num) * 60 * 60 * 1000
+        } else if (unit === 'm' && Number(num)) {
+            timeResult = timeResult + Number(num) * 60 * 1000
+        } else if (unit === 's' && Number(num)) {
+            timeResult = timeResult + Number(num) * 1000
+        }
+    });
 
-    if (tUserArg?.includes('s')) {
-        const number = tUserArg?.split('s')
-        seconds = Number(number[0]) * 1000
-    }
-
-    const delay = hours + minutes + seconds
-
-    const timerId = setTimeout(() => {
-        console.log('Таймер прозвонил')
-    }, delay)
+    timerId = setTimeout(() => {
+    console.log('Таймер прозвонил');
+    timerId = null;   // таймер сам себя «обнулил»
+  }, timeResult);
 }
 
 timer()
