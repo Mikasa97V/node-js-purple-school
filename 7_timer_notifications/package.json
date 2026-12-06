@@ -1,0 +1,27 @@
+{
+  "name": "7_timer_notifications",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mikasa97V/node-js-purple-school.git"
+  },
+  "keywords": [
+    "node",
+    "timer",
+    "cli"
+  ],
+  "author": "Mikasa97V",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Mikasa97V/node-js-purple-school/issues"
+  },
+  "homepage": "https://github.com/Mikasa97V/node-js-purple-school#readme",
+  "description": "",
+  "dependencies": {
+    "node-notifier": "^10.0.1"
+  }
+}
