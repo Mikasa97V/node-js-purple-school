@@ -1,6 +1,5 @@
 const { Worker } = require('worker_threads')
 const { performance, PerformanceObserver} = require('perf_hooks')
-const { workerData } = require('worker_threads')
 const { fork } = require('child_process')
 
 const performanceObserver = new PerformanceObserver((items) => {
