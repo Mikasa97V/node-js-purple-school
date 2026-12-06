@@ -23,7 +23,8 @@ function timer() {
     timerId = setTimeout(() => {
     notifier.notify({
         title: 'Уведомление',
-        message: 'Таймер прозвонил'
+        message: 'Таймер прозвонил',
+        sound: true
 });
     timerId = null;
   }, timeResult);
